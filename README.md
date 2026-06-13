@@ -60,9 +60,11 @@ python -m http.server 8080
     └── wallpaper-engine-slider.md
 ```
 
-## 数据源
+## 信息来源
 
-资讯数据来自 AIHot 公开接口：
+本项目相关信息来源于博主「数字生命卡兹特」。
+
+实时资讯数据来自 AIHot 公开接口：
 
 - `GET https://aihot.virxact.com/api/public/items`
 - `GET https://aihot.virxact.com/api/public/daily`
