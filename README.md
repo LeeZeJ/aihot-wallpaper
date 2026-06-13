@@ -11,7 +11,20 @@ AIHot Wallpaper 是一个桌面动态壁纸项目，用 HTML、CSS 和原生 Jav
 - 支持刷新间隔、内容宽度、字体大小、卡片透明度等壁纸参数
 - 浏览器本地预览时会使用内置模拟数据，便于离线调试
 
-## 使用方式
+## 快速开始
+
+### Wallpaper Engine
+
+1. 打开 Wallpaper Engine
+2. 选择从本地文件添加壁纸
+3. 选择本项目的 `index.html` 或整个项目目录
+4. 通过 Wallpaper Engine 的属性面板调整配置
+
+### Lively Wallpaper
+
+1. 打开 Lively Wallpaper
+2. 添加壁纸并选择本项目目录或 `index.html`
+3. 在自定义设置中调整宽度、字体、刷新间隔、主题色等参数
 
 ### 本地预览
 
@@ -24,19 +37,6 @@ python -m http.server 8080
 ```
 
 然后访问 `http://localhost:8080`。
-
-### Lively Wallpaper
-
-1. 打开 Lively Wallpaper
-2. 添加壁纸并选择本项目目录或 `index.html`
-3. 在自定义设置中调整宽度、字体、刷新间隔、主题色等参数
-
-### Wallpaper Engine
-
-1. 打开 Wallpaper Engine
-2. 选择从本地文件添加壁纸
-3. 选择本项目的 `index.html` 或整个项目目录
-4. 通过 Wallpaper Engine 的属性面板调整配置
 
 ## 项目结构
 
