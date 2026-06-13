@@ -1,0 +1,18 @@
+# Captured web pages and browser cache dumps
+AIHOT.html
+AIHOT_files/
+Agent 接入 · AI HOT.html
+Agent 接入 · AI HOT_files/
+
+# Original export/package workspace
+assets/
+
+# Generated archives
+*.zip
+
+# Local/editor/system files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

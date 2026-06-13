@@ -1,0 +1,61 @@
+/* ========================
+   AI HOT Wallpaper - Anims
+   ======================== */
+
+/* 卡片入场动画 */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.news-card {
+  animation: cardEnter 0.35s ease both;
+  animation-fill-mode: backwards;
+}
+
+/* 精选标签呼吸 */
+@keyframes hotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.card-selected {
+  animation: hotPulse 2s ease-in-out infinite;
+}
+
+/* 加载失败抖动 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.error-state {
+  animation: shake 0.4s ease;
+}
+
+/* 新条目闪烁高亮 */
+@keyframes newItem {
+  0% { background: rgba(0,170,255,0.2); }
+  100% { background: var(--bg-card); }
+}
+
+.news-card.new-item {
+  animation: newItem 2s ease forwards;
+}
+
+/* 渐入淡出 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cards-container {
+  animation: fadeIn 0.3s ease;
+}

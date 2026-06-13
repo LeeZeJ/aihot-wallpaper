@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI日报 - 动态壁纸</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="wallpaper" class="wallpaper">
+    <!-- 背景粒子层 -->
+    <canvas id="particles"></canvas>
+
+    <!-- 主内容区 -->
+    <div class="content">
+      <!-- 顶部栏 -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="logo">AI<span class="logo-accent">日报</span></h1>
+          <span class="tagline">实时行业资讯</span>
+        </div>
+        <div class="header-right">
+          <button id="refreshBtn" class="icon-btn" title="刷新">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/>
+            </svg>
+          </button>
+          <div id="clock" class="clock"></div>
+          <div id="date" class="date"></div>
+        </div>
+      </header>
+
+      <!-- 分类标签 - 横向滚动切换 -->
+      <nav class="categories" id="categories">
+        <div class="categories-scroll" id="categoriesScroll">
+          <button class="cat-btn active" data-category="selected">🔥 精选</button>
+          <button class="cat-btn" data-category="ai-models">🤖 模型</button>
+          <button class="cat-btn" data-category="ai-products">📦 产品</button>
+          <button class="cat-btn" data-category="industry">🏢 行业</button>
+          <button class="cat-btn" data-category="paper">📄 论文</button>
+          <button class="cat-btn" data-category="tip">💡 观点</button>
+          <button class="cat-btn" data-category="daily">📰 日报</button>
+        </div>
+        <div class="categories-indicator" id="categoriesIndicator"></div>
+      </nav>
+
+      <!-- 新闻卡片容器 -->
+      <div class="cards-viewport" id="cardsViewport">
+        <div class="cards-container" id="cardsContainer">
+          <!-- 加载占位 -->
+          <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <span>正在获取 AI 资讯...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部状态栏 -->
+      <footer class="footer">
+        <span id="statusText" class="status-text">初始化中...</span>
+        <span id="itemCount" class="item-count"></span>
+      </footer>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="detail-overlay" id="detailOverlay">
+      <div class="detail-card" id="detailCard">
+        <button class="detail-close" id="detailClose">&times;</button>
+        <div class="detail-category" id="detailCategory"></div>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <p class="detail-title-en" id="detailTitleEn"></p>
+        <div class="detail-meta">
+          <span id="detailSource"></span>
+          <span id="detailTime"></span>
+        </div>
+        <p class="detail-summary" id="detailSummary"></p>
+        <a class="detail-link" id="detailLink">
+          复制链接
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 内联错误兜底：JS 加载失败时显示提示 -->
+  <script>
+    // 如果 5 秒后 App 仍未初始化，显示错误提示
+    setTimeout(function() {
+      if (typeof App === 'undefined' || !document.querySelector('.news-card')) {
+        var container = document.getElementById('cardsContainer');
+        if (container) {
+          container.innerHTML = '<div class="empty-state">' +
+            '<div class="empty-state-icon">🔄</div>' +
+            '<span>正在连接 AIHot...</span>' +
+            '<span style="font-size:11px;color:var(--text-muted);margin-top:4px;">' +
+            '如果长时间无响应，请尝试：<br/>' +
+            '1. 使用 VS Code Live Server 打开<br/>' +
+            '2. 或直接导入 Lively Wallpaper 运行' +
+            '</span></div>';
+        }
+        var loading = document.getElementById('loading');
+        if (loading) loading.style.display = 'none';
+      }
+    }, 5000);
+  </script>
+
+  <script src="js/api.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

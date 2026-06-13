@@ -1,0 +1,90 @@
+{
+  "contentfolder": "",
+  "description": "AI日报 实时科技新闻动态壁纸 - 定时获取精选行业资讯，在桌面上实时展示",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "contentWidth": {
+        "order": 1,
+        "text": "内容宽度",
+        "type": "slider",
+        "value": 720,
+        "min": 400,
+        "max": 1920,
+        "step": 20
+      },
+      "contentHeight": {
+        "order": 2,
+        "text": "卡片密度",
+        "type": "slider",
+        "value": 50,
+        "min": 10,
+        "max": 100,
+        "step": 5
+      },
+      "fontSize": {
+        "order": 3,
+        "text": "字体大小（%）",
+        "type": "slider",
+        "value": 50,
+        "min": 20,
+        "max": 100,
+        "step": 5,
+        "editable": true
+      },
+      "refreshInterval": {
+        "order": 4,
+        "text": "刷新间隔（分钟）",
+        "type": "slider",
+        "value": 30,
+        "min": 5,
+        "max": 120,
+        "step": 5
+      },
+      "cardOpacity": {
+        "order": 5,
+        "text": "卡片透明度",
+        "type": "slider",
+        "value": 0.85,
+        "min": 0.3,
+        "max": 1.0,
+        "step": 0.05,
+        "fraction": true
+      },
+      "showClock": {
+        "order": 6,
+        "text": "显示时钟",
+        "type": "bool",
+        "value": true
+      },
+      "accentColor": {
+        "order": 7,
+        "text": "主题色",
+        "type": "color",
+        "value": "0 0.67 1"
+      },
+      "autoScroll": {
+        "order": 8,
+        "text": "自动滚动",
+        "type": "bool",
+        "value": true
+      },
+      "scrollSpeed": {
+        "order": 9,
+        "text": "滚动速度",
+        "type": "slider",
+        "value": 1.0,
+        "min": 0.2,
+        "max": 3.0,
+        "step": 0.2,
+        "fraction": true,
+        "condition": "autoScroll.value"
+      }
+    }
+  },
+  "preview": "preview.jpg",
+  "tags": ["科技", "新闻", "AI"],
+  "title": "AI日报 - 科技新闻动态壁纸",
+  "type": "web",
+  "version": 1
+}
