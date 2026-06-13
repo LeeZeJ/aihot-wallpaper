@@ -72,3 +72,7 @@ python -m http.server 8080
 ## 开发说明
 
 项目不依赖构建工具，修改 HTML、CSS 或 JS 后刷新页面即可看到效果。为了兼容桌面壁纸环境，代码中同时处理了 Lively Wallpaper 和 Wallpaper Engine 的属性回调。
+
+## 许可证
+
+本项目基于 MIT License 开源，详见 [LICENSE](LICENSE)。
